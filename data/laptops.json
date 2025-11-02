@@ -1,0 +1,370 @@
+[
+  {
+    "brand": "Apple",
+    "model": "MacBook Air M2",
+    "price": 1199,
+    "rating": 4.7,
+    "weight": 2.7,
+    "performance": 85,
+    "cpuBenchmark": 12500,
+    "specs": {
+      "cpu": "Apple M2",
+      "ram": "8GB",
+      "storage": "256GB SSD",
+      "gpu": "Integrated",
+      "display": "13.6",
+      "battery": "18 hours"
+    },
+    "purposeTags": [
+      "student",
+      "office",
+      "travel"
+    ]
+  },
+  {
+    "brand": "Apple",
+    "model": "MacBook Pro 14 M3",
+    "price": 1999,
+    "rating": 4.8,
+    "specs": {
+      "cpu": "Apple M3",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Integrated",
+      "display": "14",
+      "battery": "18 hours"
+    },
+    "purposeTags": [
+      "creator",
+      "developer",
+      "office"
+    ],
+    "weight": 3.5,
+    "performance": 95,
+    "cpuBenchmark": 18500
+  },
+  {
+    "brand": "Dell",
+    "model": "XPS 13 Plus",
+    "price": 1399,
+    "rating": 4.6,
+    "specs": {
+      "cpu": "Intel i7-1360P",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "13.4",
+      "battery": "13 hours"
+    },
+    "purposeTags": [
+      "office",
+      "travel",
+      "student"
+    ],
+    "weight": 2.9,
+    "performance": 82,
+    "cpuBenchmark": 10200
+  },
+  {
+    "brand": "Dell",
+    "model": "G15 Gaming",
+    "price": 1099,
+    "rating": 4.4,
+    "specs": {
+      "cpu": "AMD Ryzen 7 7840HS",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "RTX 4060",
+      "display": "15.6",
+      "battery": "8 hours"
+    },
+    "purposeTags": [
+      "gaming",
+      "student"
+    ],
+    "weight": 5.5,
+    "performance": 88,
+    "cpuBenchmark": 13500
+  },
+  {
+    "brand": "HP",
+    "model": "Spectre x360 14",
+    "price": 1299,
+    "rating": 4.5,
+    "specs": {
+      "cpu": "Intel i7-1355U",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "13.5",
+      "battery": "12 hours"
+    },
+    "purposeTags": [
+      "office",
+      "travel",
+      "student"
+    ],
+    "weight": 3.3,
+    "performance": 80,
+    "cpuBenchmark": 9800
+  },
+  {
+    "brand": "Lenovo",
+    "model": "ThinkPad X1 Carbon",
+    "price": 1599,
+    "rating": 4.7,
+    "specs": {
+      "cpu": "Intel i7-1365U",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "14",
+      "battery": "15 hours"
+    },
+    "purposeTags": [
+      "office",
+      "developer",
+      "travel"
+    ],
+    "weight": 2.8,
+    "performance": 85,
+    "cpuBenchmark": 11200
+  },
+  {
+    "brand": "Lenovo",
+    "model": "LOQ 15",
+    "price": 949,
+    "rating": 4.3,
+    "specs": {
+      "cpu": "Intel i5-13420H",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "RTX 3050",
+      "display": "15.6",
+      "battery": "6 hours"
+    },
+    "purposeTags": [
+      "gaming",
+      "student"
+    ],
+    "weight": 5.2,
+    "performance": 78,
+    "cpuBenchmark": 8500
+  },
+  {
+    "brand": "ASUS",
+    "model": "ROG Zephyrus G14",
+    "price": 1699,
+    "rating": 4.8,
+    "specs": {
+      "cpu": "Ryzen 9 7940HS",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "RTX 4070",
+      "display": "14",
+      "battery": "10 hours"
+    },
+    "purposeTags": [
+      "gaming",
+      "creator",
+      "developer"
+    ],
+    "weight": 3.9,
+    "performance": 93,
+    "cpuBenchmark": 16500
+  },
+  {
+    "brand": "ASUS",
+    "model": "Zenbook 14 OLED",
+    "price": 1099,
+    "rating": 4.6,
+    "specs": {
+      "cpu": "Intel i7-1360P",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "14",
+      "battery": "12 hours"
+    },
+    "purposeTags": [
+      "office",
+      "student",
+      "travel"
+    ],
+    "weight": 3.1,
+    "performance": 81,
+    "cpuBenchmark": 10100
+  },
+  {
+    "brand": "Acer",
+    "model": "Swift X 14",
+    "price": 1299,
+    "rating": 4.5,
+    "specs": {
+      "cpu": "Intel i7-13700H",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "RTX 3050",
+      "display": "14.5",
+      "battery": "9 hours"
+    },
+    "purposeTags": [
+      "creator",
+      "student",
+      "office"
+    ],
+    "weight": 3.6,
+    "performance": 83,
+    "cpuBenchmark": 11800
+  },
+  {
+    "brand": "Acer",
+    "model": "Nitro 5",
+    "price": 899,
+    "rating": 4.2,
+    "specs": {
+      "cpu": "Intel i5-12500H",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "RTX 3050",
+      "display": "15.6",
+      "battery": "7 hours"
+    },
+    "purposeTags": [
+      "gaming",
+      "student"
+    ],
+    "weight": 5.1,
+    "performance": 72,
+    "cpuBenchmark": 7800
+  },
+  {
+    "brand": "MSI",
+    "model": "Stealth 15",
+    "price": 1599,
+    "rating": 4.4,
+    "specs": {
+      "cpu": "Intel i7-13620H",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "RTX 4060",
+      "display": "15.6",
+      "battery": "6 hours"
+    },
+    "purposeTags": [
+      "gaming",
+      "creator"
+    ],
+    "weight": 4.6,
+    "performance": 87,
+    "cpuBenchmark": 12900
+  },
+  {
+    "brand": "Razer",
+    "model": "Blade 14",
+    "price": 2399,
+    "rating": 4.7,
+    "specs": {
+      "cpu": "Ryzen 9 7940HS",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "RTX 4070",
+      "display": "14",
+      "battery": "9 hours"
+    },
+    "purposeTags": [
+      "gaming",
+      "creator",
+      "developer"
+    ],
+    "weight": 4.2,
+    "performance": 94,
+    "cpuBenchmark": 16200
+  },
+  {
+    "brand": "Samsung",
+    "model": "Galaxy Book3 Pro",
+    "price": 1399,
+    "rating": 4.3,
+    "specs": {
+      "cpu": "Intel i7-1360P",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "14",
+      "battery": "14 hours"
+    },
+    "purposeTags": [
+      "office",
+      "travel"
+    ],
+    "weight": 2.9,
+    "performance": 79,
+    "cpuBenchmark": 10000
+  },
+  {
+    "brand": "Microsoft",
+    "model": "Surface Laptop 5",
+    "price": 1299,
+    "rating": 4.2,
+    "specs": {
+      "cpu": "Intel i7-1265U",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "13.5",
+      "battery": "11 hours"
+    },
+    "purposeTags": [
+      "office",
+      "student",
+      "travel"
+    ],
+    "weight": 2.7,
+    "performance": 77,
+    "cpuBenchmark": 9200
+  },
+  {
+    "brand": "Gigabyte",
+    "model": "Aero 16",
+    "price": 1799,
+    "rating": 4.4,
+    "specs": {
+      "cpu": "Intel i7-13700H",
+      "ram": "16GB",
+      "storage": "1TB SSD",
+      "gpu": "RTX 4060",
+      "display": "16",
+      "battery": "8 hours"
+    },
+    "purposeTags": [
+      "creator",
+      "developer"
+    ],
+    "weight": 4.8,
+    "performance": 90,
+    "cpuBenchmark": 13800
+  },
+  {
+    "brand": "LG",
+    "model": "Gram 14",
+    "price": 1099,
+    "rating": 4.1,
+    "specs": {
+      "cpu": "Intel i7-1360P",
+      "ram": "16GB",
+      "storage": "512GB SSD",
+      "gpu": "Intel Iris Xe",
+      "display": "14",
+      "battery": "20 hours"
+    },
+    "purposeTags": [
+      "travel",
+      "student",
+      "office"
+    ],
+    "weight": 2.6,
+    "performance": 75,
+    "cpuBenchmark": 9900
+  }
+]
