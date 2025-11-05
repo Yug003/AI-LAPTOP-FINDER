@@ -16,6 +16,7 @@ export default function Chat() {
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [aiStatus, setAiStatus] = useState<'online' | 'fallback' | 'offline'>('online')
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   const scrollToBottom = () => {
@@ -54,7 +55,15 @@ export default function Chat() {
       if (!res.ok) throw new Error('Failed to get response')
 
       const data = await res.json()
-      setMessages([...newMessages, { role: 'assistant' as const, content: data.response }])
+      
+      // Update AI status based on response
+      if (data.model === 'fallback') {
+        setAiStatus('fallback')
+      } else if (data.model && data.model !== 'error') {
+        setAiStatus('online')
+      }
+      
+      setMessages([...newMessages, { role: 'assistant' as const, content: data.response || data.reply || 'No response received' }])
     } catch (error) {
       console.error('Chat error:', error)
       setMessages([
@@ -72,7 +81,19 @@ export default function Chat() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-center text-[var(--foreground)]">AI Chat Assistant</h1>
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-[var(--foreground)]">AI Chat Assistant</h1>
+          <div className="mt-2 flex items-center justify-center gap-2 text-sm">
+            <div className={`w-2 h-2 rounded-full ${
+              aiStatus === 'online' ? 'bg-green-500' : 
+              aiStatus === 'fallback' ? 'bg-yellow-500' : 'bg-red-500'
+            }`}></div>
+            <span className="text-[var(--muted)]">
+              {aiStatus === 'online' ? 'AI Online' : 
+               aiStatus === 'fallback' ? 'Using Fallback Responses' : 'AI Offline'}
+            </span>
+          </div>
+        </div>
 
         <div className="card-surface shadow-soft rounded-2xl p-6 h-[600px] flex flex-col">
           {/* Messages */}

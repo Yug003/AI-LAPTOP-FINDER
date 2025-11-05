@@ -72,9 +72,11 @@ export async function POST(request: Request) {
       }))
     } else {
       try {
-        const completion = await openai.chat.completions.create({
-          model: 'gpt-3.5-turbo',
-          messages: [
+        let completion;
+        try {
+          completion = await openai.chat.completions.create({
+            model: 'gpt-4o-mini',
+            messages: [
             {
               role: 'system',
               content:
@@ -108,6 +110,45 @@ Where index corresponds to the laptop number in the list above.`,
           temperature: 0.7,
           max_tokens: 1500,
         })
+        } catch (err) {
+          console.warn("gpt-4o-mini failed, retrying with gpt-4o...");
+          completion = await openai.chat.completions.create({
+            model: 'gpt-4o',
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'You are a helpful tech assistant that explains laptops in simple, beginner-friendly language. Focus on practical benefits and use cases.',
+              },
+              {
+                role: 'user',
+                content: `Given the following laptops within a budget of $${minPrice} - $${maxPrice}${purpose ? ` for ${purpose}` : ''}, please:
+1. Rank them from best to worst for the user's needs
+2. Provide a brief, easy-to-understand explanation for each laptop explaining why it's good (1-2 sentences)
+3. Use simple language suitable for beginners
+
+Laptops:
+${laptopsForAI}
+
+Return ONLY a JSON array with this exact structure:
+[
+  {
+    "index": 1,
+    "explanation": "brief explanation here"
+  },
+  {
+    "index": 2,
+    "explanation": "brief explanation here"
+  }
+]
+
+Where index corresponds to the laptop number in the list above.`,
+              },
+            ],
+            temperature: 0.7,
+            max_tokens: 1500,
+          })
+        }
 
         const aiResponse = completion.choices[0]?.message?.content || ''
         const recommendations = JSON.parse(aiResponse)

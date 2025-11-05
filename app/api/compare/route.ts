@@ -71,17 +71,19 @@ export async function POST(request: Request) {
       ).join('\n\n')}`
     } else {
       try {
-        const completion = await openai.chat.completions.create({
-          model: 'gpt-3.5-turbo',
-          messages: [
-            {
-              role: 'system',
-              content:
-                'You are a helpful tech assistant that compares laptops objectively, highlighting pros and cons of each, and recommending which laptop fits best for different types of users.',
-            },
-            {
-              role: 'user',
-              content: `Compare these laptops and provide a comprehensive summary:
+        let completion;
+        try {
+          completion = await openai.chat.completions.create({
+            model: 'gpt-4o-mini',
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'You are a helpful tech assistant that compares laptops objectively, highlighting pros and cons of each, and recommending which laptop fits best for different types of users.',
+              },
+              {
+                role: 'user',
+                content: `Compare these laptops and provide a comprehensive summary:
 
 ${laptopsForAI}
 
@@ -92,11 +94,40 @@ Please provide:
 4. Pros and cons for each
 
 Keep it concise but informative (200-300 words total), suitable for beginners.`,
-            },
-          ],
-          temperature: 0.7,
-          max_tokens: 600,
-        })
+              },
+            ],
+            temperature: 0.7,
+            max_tokens: 600,
+          })
+        } catch (err) {
+          console.warn("gpt-4o-mini failed, retrying with gpt-4o...");
+          completion = await openai.chat.completions.create({
+            model: 'gpt-4o',
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'You are a helpful tech assistant that compares laptops objectively, highlighting pros and cons of each, and recommending which laptop fits best for different types of users.',
+              },
+              {
+                role: 'user',
+                content: `Compare these laptops and provide a comprehensive summary:
+
+${laptopsForAI}
+
+Please provide:
+1. Brief overview of each laptop's strengths
+2. Key differences between them
+3. Which laptop is best for different user types (gaming, office work, students, creators, etc.)
+4. Pros and cons for each
+
+Keep it concise but informative (200-300 words total), suitable for beginners.`,
+              },
+            ],
+            temperature: 0.7,
+            max_tokens: 600,
+          })
+        }
 
         summary = completion.choices[0]?.message?.content || ''
       } catch (aiError: any) {

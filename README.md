@@ -1,22 +1,30 @@
-# Laptop Finder AI Pro
+# 💻 Laptop Finder AI
 
-A full-stack Next.js application for finding and comparing laptops using AI-powered recommendations.
+An intelligent, AI-powered laptop comparison and recommendation web application built with Next.js, Prisma, and OpenAI. Find the perfect laptop based on your budget, needs, and preferences with personalized AI guidance.
 
-## Tech Stack
+## ✨ Features
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Database**: PostgreSQL with Prisma ORM
-- **AI**: OpenAI API for intelligent recommendations
+- 🤖 **AI Chat Assistant** - Get personalized laptop recommendations through natural conversation
+- 🔍 **Smart Search** - Filter laptops by price range, purpose (gaming, office, student, etc.)
+- 📊 **Comparison Dashboard** - Side-by-side detailed comparison of multiple laptops
+- 💡 **AI-Powered Rankings** - Intelligent explanations and rankings tailored to your needs
+- 🎯 **Purpose-Based Filtering** - Student, Office, Travel, Gaming, Creator, Developer presets
+- 🗄️ **PostgreSQL + Prisma** - Robust database with type-safe ORM
+- 🎨 **Modern UI** - Built with Tailwind CSS and Framer Motion animations
 
-## Features
+## 🛠️ Tech Stack
 
-- 🏠 **Home Page**: Search laptops by price range and purpose with AI-powered recommendations
-- 🔄 **Compare**: Side-by-side laptop comparison
-- 📊 **Dashboard**: User dashboard for saved laptops and preferences
-- 💬 **Chat**: AI-powered chat assistant for personalized recommendations
-- 🤖 **AI Recommendations**: Get AI-generated explanations and rankings for laptops
+| Category | Technology |
+|----------|------------|
+| **Framework** | Next.js 14 (App Router) |
+| **Language** | TypeScript |
+| **Styling** | Tailwind CSS |
+| **Animations** | Framer Motion |
+| **Database** | PostgreSQL |
+| **ORM** | Prisma |
+| **AI** | OpenAI API (GPT-4) |
+| **Deployment** | Vercel |
+| **Icons** | Lucide React |
 
 ## Getting Started
 
@@ -125,15 +133,36 @@ Get AI-powered recommendations with explanations.
 
 The project uses Prisma as the ORM. The schema is defined in `prisma/schema.prisma`. You can manage the database using Prisma CLI commands or Prisma Studio.
 
-## Deployment
+## 🚀 Deployment
 
-Vercel (recommended)
-1) Create a new Vercel project and import this repo
-2) Set Environment Variables: `OPENAI_API_KEY`, `DATABASE_URL`
-3) Build Command: `npm run build` (default)
-4) Output Directory: `.next` (default)
-5) Framework Preset: Next.js
+### Vercel (Recommended)
 
-vercel.json is included to enforce defaults.
+1. **Import Repository**
+   ```bash
+   vercel
+   ```
 
-The application uses the Next.js App Router with TypeScript. Pages are created in the `app` directory, and components are in the `components` directory. Tailwind CSS is used for styling.
+2. **Configure Environment Variables** in Vercel Dashboard:
+   - `OPENAI_API_KEY` - Your OpenAI API key
+   - `DATABASE_URL` - PostgreSQL connection string
+
+3. **Deploy to Production**
+   ```bash
+   vercel --prod
+   ```
+
+**Live Demo:** [https://laptop-finder.vercel.app](https://laptop-finder-rb7acsf8g-yug-rao-waghmares-projects.vercel.app)
+
+---
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 👤 Author
+
+Built with ❤️ by the Laptop Finder AI team
+
+---
+
+**Note:** This project requires valid API keys and database credentials. Never commit `.env` files to version control.

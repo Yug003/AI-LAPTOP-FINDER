@@ -64,7 +64,12 @@ export default function DashboardSinglePage() {
   const [loadingCompare, setLoadingCompare] = useState<boolean>(false)
 
   // Chat state (embedded)
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    {
+      role: 'assistant',
+      content: "Hello! I'm your AI assistant for Laptop Finder AI Pro. I can help you find the perfect laptop based on your needs. Try asking: 'Best laptop for gaming under $1500' or 'Compare MacBook vs Dell XPS'. What are you looking for?",
+    },
+  ])
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
 
@@ -172,18 +177,31 @@ export default function DashboardSinglePage() {
   async function sendChat() {
     if (!input.trim()) return
     setSending(true)
-    const next: ChatMessage[] = [...messages, { role: 'user', content: input }]
+    const userMessage = input.trim()
+    const next: ChatMessage[] = [...messages, { role: 'user', content: userMessage }]
     setMessages(next)
     setInput('')
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: next }),
+        body: JSON.stringify({ 
+          message: userMessage,
+          conversationHistory: next.slice(-10).map((m) => ({
+            role: m.role,
+            content: m.content,
+          }))
+        }),
       })
+      
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}: ${res.statusText}`)
+      }
+      
       const data = await res.json()
-      setMessages((prev) => [...prev, { role: 'assistant', content: data.reply || '' }])
-    } catch {
+      setMessages((prev) => [...prev, { role: 'assistant', content: data.reply || data.response || 'No response received' }])
+    } catch (error) {
+      console.error('Chat error:', error)
       setMessages((prev) => [...prev, { role: 'assistant', content: 'Sorry, I had trouble responding. Please try again.' }])
     } finally {
       setSending(false)
@@ -245,8 +263,8 @@ export default function DashboardSinglePage() {
               <p className="mt-3 text-lg text-[var(--muted)]">Search and compare specs with AI assistance.</p>
               <form onSubmit={handleSearch} className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-3">
                 <input aria-label="Min Price" type="number" min={0} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="Min price" className="px-4 py-3 rounded-xl bg-white text-[var(--foreground)] shadow-soft" />
-                <input aria-label="Max Price" type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="Max price" className="px-4 py-3 rounded-xl bg:white text-[var(--foreground)] shadow-soft" />
-                <select aria-label="Purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} className="px-4 py-3 rounded-xl bg:white text-[var(--foreground)] shadow-soft">
+                <input aria-label="Max Price" type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="Max price" className="px-4 py-3 rounded-xl bg-white text-[var(--foreground)] shadow-soft" />
+                <select aria-label="Purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} className="px-4 py-3 rounded-xl bg-white text-[var(--foreground)] shadow-soft">
                   <option value="">Any</option>
                   <option value="student">Student</option>
                   <option value="office">Office</option>
@@ -363,14 +381,36 @@ export default function DashboardSinglePage() {
                 <div className="space-y-3">
                   {messages.map((m, i) => (
                     <div key={i} className={`max-w-[80%] rounded-xl px-3 py-2 ${m.role === 'user' ? 'ml-auto bg-[#6366f1] text-white' : 'bg-[#e8e8e8] text-[var(--foreground)]'}`}>
-                      {m.content}
+                      <div className="whitespace-pre-wrap">{m.content}</div>
                     </div>
                   ))}
+                  {sending && (
+                    <div className="bg-[#e8e8e8] rounded-xl px-3 py-2 max-w-[80%]">
+                      <div className="flex space-x-1">
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="mt-3 flex gap-2">
-                <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); sendChat() } }} placeholder="Type your message…" className="flex-1 px-3 py-2 rounded-xl bg:white shadow-soft" />
-                <button onClick={sendChat} disabled={sending || !input.trim()} className="px-4 py-2 rounded-xl bg-[#6366f1] text-white shadow-soft disabled:opacity-50">Send</button>
+                <input 
+                  value={input} 
+                  onChange={(e) => setInput(e.target.value)} 
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !sending && input.trim()) { e.preventDefault(); sendChat() } }} 
+                  placeholder="Type your message…" 
+                  className="flex-1 px-3 py-2 rounded-xl bg-white shadow-soft text-[var(--foreground)] placeholder:text-[#8a8a8a] focus:outline-none focus:ring-2 focus:ring-[#6366f1]/50 disabled:opacity-50" 
+                  disabled={sending}
+                />
+                <button 
+                  onClick={sendChat} 
+                  disabled={sending || !input.trim()} 
+                  className="px-4 py-2 rounded-xl bg-[#6366f1] text-white shadow-soft disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-105 transition-all"
+                >
+                  {sending ? 'Sending...' : 'Send'}
+                </button>
               </div>
             </div>
           </motion.section>
